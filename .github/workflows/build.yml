@@ -20,7 +20,9 @@ jobs:
           java-version: "17"
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: |
+          gradle wrapper --gradle-version 8.9 --no-daemon
+          ./gradlew :app:assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
